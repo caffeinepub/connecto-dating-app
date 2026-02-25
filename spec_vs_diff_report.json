@@ -1,0 +1,126 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-25T18:40:31.515Z",
+  "summary": "The diff implements a substantial portion of the requested dating app. Backend actor with profiles, likes, matches, messages, and notifications is present. Frontend pages for Discovery, Matches, Messaging, Activity, Settings, Landing, and profile setup are implemented with Internet Identity auth. The visual theme uses rose/coral gradients and rounded cards. However, several specific requirements have gaps: the Discovery Like button cannot actually call the backend likeUser function because UserProfile returned from getDiscoveryFeed lacks the recipient's Principal; the Activity feed lacks per-user photo thumbnails in notification items; blocking a user is missing from both backend and frontend; the max photos cap is 5 not 6 as specified; the Activity feed match event navigation is missing the principal; and the backend stable variable declarations are not visible in the truncated diff.",
+  "missing_requirements": [
+    {
+      "requirement": "Like button in Discovery feed must record a like in the backend; mutual likes automatically create a match record",
+      "reason": "DiscoveryPage.tsx explicitly comments 'We can't directly get the principal from UserProfile' and skips the actual likeUser backend call, meaning likes are never recorded and mutual-match detection never fires.",
+      "evidence": [
+        "frontend/src/pages/DiscoveryPage.tsx"
+      ]
+    },
+    {
+      "requirement": "When a mutual like is detected, a 'It's a Match!' modal is displayed",
+      "reason": "Because the like is never sent to the backend, the match celebration modal is never triggered from the like flow.",
+      "evidence": [
+        "frontend/src/pages/DiscoveryPage.tsx",
+        "frontend/src/components/MatchCelebrationModal.tsx"
+      ]
+    },
+    {
+      "requirement": "Users can block another user, removing them from the feed and messages",
+      "reason": "No block-user canister method is visible in backend/main.mo and no block UI exists in SettingsPage.tsx.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/pages/SettingsPage.tsx"
+      ]
+    },
+    {
+      "requirement": "Activity feed: each event shows a relevant user's photo thumbnail",
+      "reason": "NotificationItem in ActivityPage.tsx only shows a generic icon; there is no user photo thumbnail rendered per notification because Notification records contain only a text message and timestamp without a user principal or photo reference.",
+      "evidence": [
+        "frontend/src/pages/ActivityPage.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "requirement": "Tapping a match event in Activity feed navigates to that match's conversation",
+      "reason": "The onClick handler in NotificationItem has a comment 'we don't have the principal in the notification' and does nothing, so navigation to the matched user's conversation is never implemented.",
+      "evidence": [
+        "frontend/src/pages/ActivityPage.tsx"
+      ]
+    },
+    {
+      "requirement": "Up to 6 profile photo URLs supported",
+      "reason": "Backend uploadProfilePhoto enforces a maximum of 5 photos and frontend ProfileSetupModal also caps at 5, contradicting the spec's requirement of up to 6.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/ProfileSetupModal.tsx"
+      ]
+    },
+    {
+      "requirement": "All stable variables persist across canister upgrades",
+      "reason": "The truncated backend/main.mo does not show any 'stable' keyword on the Map variables. Without stable declarations the data will not survive upgrades.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Activity feed shows new likes received",
+      "reason": "The Notification data model only carries a freeform text message; there is no dedicated like-received notification type or UI differentiation for likes received visible in the diff.",
+      "evidence": [
+        "frontend/src/pages/ActivityPage.tsx",
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Dark mode / theme toggle support via next-themes ThemeProvider with full dark palette defined in CSS",
+      "reason": "The build request specifies a warm off-white light theme with no mention of a dark mode toggle or dark palette.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ]
+    },
+    {
+      "description": "Access control / role-based authorization system (MixinAuthorization, AccessControl, #user role assignment)",
+      "reason": "The build request does not request any role-based access control layer beyond Internet Identity authentication; this is an unrequested addition.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Blob storage mixin (MixinStorage, ExternalBlob, uploadProfilePhoto as a separate canister call) for photo upload instead of simple URL strings",
+      "reason": "The spec asks for 'up to 6 profile photo URLs' stored as strings, not a blob/file upload system with a dedicated storage mixin.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/components/ProfileSetupModal.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/ChatBubble.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/components/MatchCard.tsx",
+    "frontend/src/components/MatchCelebrationModal.tsx",
+    "frontend/src/components/ProfileCard.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useGetCallerUserProfile.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/ActivityPage.tsx",
+    "frontend/src/pages/DiscoveryPage.tsx",
+    "frontend/src/pages/LandingPage.tsx",
+    "frontend/src/pages/MatchesPage.tsx",
+    "frontend/src/pages/MessagingPage.tsx",
+    "frontend/src/pages/SettingsPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

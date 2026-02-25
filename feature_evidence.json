@@ -1,0 +1,158 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-user-registration-and-profile-setup-flow-users-authenticate-via-internet-identity-then-complete-an-onboarding-form-capturing-display-name-age-gender-a-short-bio-a-list-of-interests-tags-and-up-to-6-profile-photo-urls",
+      "featureTitle": "Implement user registration and profile setup flow: users authenticate via Internet Identity, then complete an onboarding form capturing display name, age, gender, a short bio, a list of interests (tags), and up to 6 profile photo URLs.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/hooks/useGetCallerUserProfile.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-discovery-swipe-feed-that-presents-other-users-profile-cards-one-at-a-time-each-card-shows-the-user-s-primary-photo-name-age-and-interests-users-can-like-swipe-right-or-pass-swipe-left-already-liked-or-matched-profiles-are-excluded-from-the-feed",
+      "featureTitle": "Build a Discovery / Swipe feed that presents other users' profile cards one at a time. Each card shows the user's primary photo, name, age, and interests. Users can Like (swipe right) or Pass (swipe left). Already-liked or matched profiles are excluded from the feed.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/MatchCelebrationModal.tsx",
+        "frontend/src/components/ProfileCard.tsx",
+        "frontend/src/pages/DiscoveryPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-matches-screen-listing-all-mutual-matches-for-the-current-user-showing-each-match-s-primary-photo-name-and-a-message-cta-button",
+      "featureTitle": "Create a Matches screen listing all mutual matches for the current user, showing each match's primary photo, name, and a 'Message' CTA button.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/MatchesPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-messaging-screen-for-each-matched-pair-users-can-send-and-read-text-messages-messages-are-displayed-in-a-chat-bubble-layout-ordered-by-timestamp-with-the-most-recent-at-the-bottom",
+      "featureTitle": "Build a Messaging screen for each matched pair. Users can send and read text messages. Messages are displayed in a chat-bubble layout ordered by timestamp, with the most recent at the bottom.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ChatBubble.tsx",
+        "frontend/src/pages/MessagingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-activity-notifications-feed-screen-showing-recent-events-new-matches-new-likes-received-if-the-user-has-premium-visibility-and-new-incoming-messages",
+      "featureTitle": "Add an Activity / Notifications feed screen showing recent events: new matches, new likes received (if the user has premium visibility), and new incoming messages.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/ActivityPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-settings-preferences-screen-where-users-can-update-their-profile-bio-photos-interests-set-discovery-preferences-preferred-gender-age-range-and-manage-privacy-controls-show-hide-profile-block-a-user",
+      "featureTitle": "Create a Settings / Preferences screen where users can update their profile (bio, photos, interests), set discovery preferences (preferred gender, age range), and manage privacy controls (show/hide profile, block a user).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/SettingsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-warm-romantic-visual-theme-deep-rose-and-coral-as-primary-accent-colors-soft-off-white-background-rounded-card-components-elegant-serif-or-semi-bold-sans-serif-typography-and-smooth-card-flip-swipe-micro-animations-apply-the-theme-consistently-across-all-screens",
+      "featureTitle": "Design a warm, romantic visual theme: deep rose and coral as primary accent colors, soft off-white background, rounded card components, elegant serif or semi-bold sans-serif typography, and smooth card-flip/swipe micro-animations. Apply the theme consistently across all screens.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

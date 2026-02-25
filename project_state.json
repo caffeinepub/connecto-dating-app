@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Dating app similar to Connecto — includes user profiles, matchmaking/discovery, messaging, and social connection features.",
+  "architectural_notes": [
+    "Dating app (Connecto-style): profiles, swipe/match, messaging, notifications"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- App logo mark — a stylized overlapping heart with a subtle gradient from deep rose to coral, minimal and modern (connecto-logo.dim_256x256.png)\n- Onboarding hero illustration — two abstract silhouettes facing each other with floating heart particles, warm rose and coral tones on a soft off-white background (onboarding-hero.dim_1200x800.png)\n- Empty state illustration — a single outlined heart with a dotted border and a soft sparkle, indicating no matches yet, rose and coral palette (empty-matches.dim_400x400.png)\n- Match celebration illustration — confetti burst with overlapping hearts in rose, coral, and gold tones (match-celebration.dim_600x600.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-user-registration-and-profile-setup-flow-users-authenticate-via-internet-identity-then-complete-an-onboarding-form-capturing-display-name-age-gender-a-short-bio-a-list-of-interests-tags-and-up-to-6-profile-photo-urls",
+      "title": "Implement user registration and profile setup flow: users authenticate via Internet Identity, then complete an onboarding form capturing display name, age, gender, a short bio, a list of interests (tags), and up to 6 profile photo URLs.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-discovery-swipe-feed-that-presents-other-users-profile-cards-one-at-a-time-each-card-shows-the-user-s-primary-photo-name-age-and-interests-users-can-like-swipe-right-or-pass-swipe-left-already-liked-or-matched-profiles-are-excluded-from-the-feed",
+      "title": "Build a Discovery / Swipe feed that presents other users' profile cards one at a time. Each card shows the user's primary photo, name, age, and interests. Users can Like (swipe right) or Pass (swipe left). Already-liked or matched profiles are excluded from the feed.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-matches-screen-listing-all-mutual-matches-for-the-current-user-showing-each-match-s-primary-photo-name-and-a-message-cta-button",
+      "title": "Create a Matches screen listing all mutual matches for the current user, showing each match's primary photo, name, and a 'Message' CTA button.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-messaging-screen-for-each-matched-pair-users-can-send-and-read-text-messages-messages-are-displayed-in-a-chat-bubble-layout-ordered-by-timestamp-with-the-most-recent-at-the-bottom",
+      "title": "Build a Messaging screen for each matched pair. Users can send and read text messages. Messages are displayed in a chat-bubble layout ordered by timestamp, with the most recent at the bottom.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-activity-notifications-feed-screen-showing-recent-events-new-matches-new-likes-received-if-the-user-has-premium-visibility-and-new-incoming-messages",
+      "title": "Add an Activity / Notifications feed screen showing recent events: new matches, new likes received (if the user has premium visibility), and new incoming messages.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-settings-preferences-screen-where-users-can-update-their-profile-bio-photos-interests-set-discovery-preferences-preferred-gender-age-range-and-manage-privacy-controls-show-hide-profile-block-a-user",
+      "title": "Create a Settings / Preferences screen where users can update their profile (bio, photos, interests), set discovery preferences (preferred gender, age range), and manage privacy controls (show/hide profile, block a user).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-warm-romantic-visual-theme-deep-rose-and-coral-as-primary-accent-colors-soft-off-white-background-rounded-card-components-elegant-serif-or-semi-bold-sans-serif-typography-and-smooth-card-flip-swipe-micro-animations-apply-the-theme-consistently-across-all-screens",
+      "title": "Design a warm, romantic visual theme: deep rose and coral as primary accent colors, soft off-white background, rounded card components, elegant serif or semi-bold sans-serif typography, and smooth card-flip/swipe micro-animations. Apply the theme consistently across all screens.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "User registration and profile creation (photos, bio, interests)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Matchmaking/discovery feed with swipe or like functionality",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Real-time chat/messaging between matched users",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Match notifications and activity feed",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "User settings, preferences, and privacy controls",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Create a backend data model and actor with support for: user profiles (name, age, gender, photos array, bio, interests list, location string), match records (pair of user IDs + timestamp), likes (sender + receiver), and messages (sender, receiver, text, timestamp). Expose canister methods for CRUD on all entities.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Connecto Dating App",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

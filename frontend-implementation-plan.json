@@ -1,0 +1,246 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Connecto Dating App — Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Implement user authentication and profile setup flow with Internet Identity integration",
+      "acceptanceCriteria": [
+        "Unauthenticated users are prompted to sign in via Internet Identity.",
+        "After first login, users are redirected to a profile creation wizard.",
+        "All required fields are validated before submission.",
+        "Saved profile is retrievable on subsequent logins."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create a modal component for capturing user profile during first-time setup. Display fields for displayName, age, gender, bio, interests (tags), preferredGender, ageRange, and up to 6 photo uploads. Use the blob-storage component to support photo uploads via ExternalBlob. Verify the blob-storage component's usage instructions before implementing. Call registerUser backend method on submission. Include form validation for all required fields."
+        },
+        {
+          "path": "frontend/src/hooks/useGetCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that fetches the current user's profile using getCallerUserProfile(). Handle the actor loading state to prevent premature queries. Return proper loading and fetched states to avoid modal flash on initial load. Use the authorization component to ensure proper authentication flow. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useRegisterUser.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook for registerUser() that accepts profile data and uploads photos. Handle photo uploads using ExternalBlob from the blob-storage component. Verify the blob-storage component's usage instructions before implementing. Invalidate the currentUserProfile query on success."
+        },
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a login/logout button component using useInternetIdentity hook. Handle authentication state changes and clear React Query cache on logout. Use the authorization component pattern for login flow. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire ProfileSetupModal into the main app. Show the modal when user is authenticated but has no profile (use isAuthenticated && !profileLoading && isFetched && userProfile === null). Include LoginButton in the header/navigation. Ensure users cannot access app features until profile setup is complete."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build Discovery feed with swipeable profile cards and like/pass interactions",
+      "acceptanceCriteria": [
+        "Discovery feed loads profiles not yet liked or passed by the current user.",
+        "Tapping the Like button records a like in the backend.",
+        "Tapping the Pass button dismisses the card without recording a like.",
+        "When a mutual like is detected, a 'It's a Match!' modal is displayed.",
+        "Feed shows a friendly empty state when no more profiles are available."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/DiscoveryPage.tsx",
+          "operation": "create",
+          "description": "Create the main discovery feed page that displays profile cards one at a time. Fetch profiles using getDiscoveryFeed(). Show each profile's primary photo (using getDirectURL() from ExternalBlob), displayName, age, and interests. Include Like and Pass action buttons. Show empty state illustration (frontend/public/assets/generated/empty-matches.dim_400x400.png) when feed is empty. Implement smooth card-flip/swipe animations for interactions."
+        },
+        {
+          "path": "frontend/src/hooks/useDiscoveryFeed.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that fetches the discovery feed using getDiscoveryFeed(). Return array of UserProfile objects excluding already-liked or matched users."
+        },
+        {
+          "path": "frontend/src/hooks/useLikeUser.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook for likeUser(). Return boolean indicating if a mutual match occurred. Invalidate discovery feed query on success. On mutual match, trigger match celebration modal."
+        },
+        {
+          "path": "frontend/src/components/ProfileCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable profile card component displaying user photo (using ExternalBlob.getDirectURL()), displayName, age, and interests. Apply rounded corners (16px radius) and subtle drop shadows per design requirements. Include slots for action buttons."
+        },
+        {
+          "path": "frontend/src/components/MatchCelebrationModal.tsx",
+          "operation": "create",
+          "description": "Create a modal that displays when a mutual match occurs. Show the match celebration illustration (frontend/public/assets/generated/match-celebration.dim_600x600.png) with the matched user's name. Include a 'Send Message' button that navigates to the messaging screen with that user."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire DiscoveryPage into the app router. Register route '/discovery' and add navigation link. Ensure authenticated users can access this page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Create Matches screen listing all mutual matches with navigation to conversations",
+      "acceptanceCriteria": [
+        "Matches screen shows all users mutually matched with the current user.",
+        "Each match entry displays photo, name, and a button to open the conversation.",
+        "Empty state is shown when the user has no matches yet."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/MatchesPage.tsx",
+          "operation": "create",
+          "description": "Create matches list page that fetches and displays all matches using getMatches(). For each match, show the matched user's primary photo (using ExternalBlob.getDirectURL()), displayName, and a 'Message' button. Link each match to the messaging screen. Show empty state illustration (frontend/public/assets/generated/empty-matches.dim_400x400.png) when no matches exist."
+        },
+        {
+          "path": "frontend/src/hooks/useMatches.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that fetches matches using getMatches(). For each Match record, fetch the corresponding user profile via getUserProfile() to display match details."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire MatchesPage into the app router. Register route '/matches' and add navigation link. Ensure authenticated users can access this page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Build Messaging screen for matched pairs with chat-bubble layout",
+      "acceptanceCriteria": [
+        "Only matched users can exchange messages.",
+        "Messages are stored in the backend and retrieved on screen load.",
+        "Sending a message appends it to the conversation immediately.",
+        "Chat is only accessible between matched users."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/MessagingPage.tsx",
+          "operation": "create",
+          "description": "Create messaging screen for a specific matched user. Accept matched user Principal as route parameter. Fetch messages using getMessages(chatUser). Display messages in chat-bubble layout ordered by timestamp (most recent at bottom). Include input field and send button. Use sendMessage() to send new messages. Compare message sender Principal with current user identity to determine bubble alignment (left/right)."
+        },
+        {
+          "path": "frontend/src/hooks/useMessages.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that fetches messages for a specific chat using getMessages(chatUser). Enable polling or manual refetch to simulate real-time updates. Return array of FreeMessage objects."
+        },
+        {
+          "path": "frontend/src/hooks/useSendMessage.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook for sendMessage(). Accept receiver Principal and message text. Invalidate messages query for that chat on success to refresh conversation."
+        },
+        {
+          "path": "frontend/src/components/ChatBubble.tsx",
+          "operation": "create",
+          "description": "Create a reusable chat bubble component that displays a single message. Accept message text, timestamp, and isSender boolean. Apply different styling for sent vs received messages. Use rounded corners and appropriate spacing per design requirements."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire MessagingPage into the app router. Register dynamic route '/messages/:userId' to accept matched user Principal. Navigation from MatchesPage and MatchCelebrationModal should link to this route."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add Activity feed screen showing recent events (matches, likes, messages)",
+      "acceptanceCriteria": [
+        "Activity feed lists events in reverse-chronological order.",
+        "Each event shows a label, relevant user's name and photo thumbnail, and timestamp.",
+        "Tapping a match event navigates to that match's conversation."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ActivityPage.tsx",
+          "operation": "create",
+          "description": "Create activity feed page that fetches notifications using getNotifications(). Display each notification with relevant user photo (via getUserProfile() and ExternalBlob.getDirectURL()), message label, and timestamp. Sort by timestamp in reverse-chronological order. Make match notifications clickable to navigate to messaging screen."
+        },
+        {
+          "path": "frontend/src/hooks/useNotifications.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that fetches notifications using getNotifications(). For each notification, resolve the user Principal to a UserProfile to display photo and name."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire ActivityPage into the app router. Register route '/activity' and add navigation link. Ensure authenticated users can access this page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Create Settings screen for profile editing, discovery preferences, and privacy controls",
+      "acceptanceCriteria": [
+        "Users can edit any profile field and save changes.",
+        "Discovery preference filters are applied to the Discovery feed.",
+        "Users can toggle their profile visibility (hidden profiles do not appear in others' feeds).",
+        "Users can block another user, removing them from the feed and messages."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/SettingsPage.tsx",
+          "operation": "create",
+          "description": "Create settings page with sections for profile editing, discovery preferences, and privacy controls. Load current profile using getCallerUserProfile(). Allow editing of bio, interests, photos (using blob-storage ExternalBlob for uploads), preferredGender, and ageRange. Include toggle for profile visibility using updateVisibility(). Save changes using saveCallerUserProfile(). Provide UI to block users via blockUser(). Verify the blob-storage component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useSaveCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook for saveCallerUserProfile(). Accept updated UserProfile object. Invalidate currentUserProfile query on success. Handle photo uploads using ExternalBlob. Verify the blob-storage component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useUpdateVisibility.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook for updateVisibility(). Accept isVisible boolean. Invalidate currentUserProfile query on success."
+        },
+        {
+          "path": "frontend/src/hooks/useBlockUser.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook for blockUser(). Accept user Principal. Invalidate discovery feed and matches queries on success."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire SettingsPage into the app router. Register route '/settings' and add navigation link. Ensure authenticated users can access this page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Apply warm, romantic visual theme with deep rose and coral colors, rounded cards, and smooth animations",
+      "acceptanceCriteria": [
+        "Color palette uses deep rose (#E8436A) and coral (#FF6B6B) as primary accents.",
+        "All cards have rounded corners (≥16px radius) and subtle drop shadows.",
+        "Typography is consistent and readable across all screens.",
+        "Swipe/like interactions include smooth transition animations.",
+        "Theme is applied uniformly — no screen breaks the visual language."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles to include deep rose (#E8436A) and coral (#FF6B6B) as primary accent colors. Set soft off-white background (#FAF9F7). Define consistent typography using elegant serif or semi-bold sans-serif fonts. Add CSS custom properties for theme colors, border radius (16px+), and drop shadows. Include smooth transition utilities for card interactions."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom colors: deep rose (#E8436A) as 'rose', coral (#FF6B6B) as 'coral', and soft off-white (#FAF9F7) as 'offwhite'. Configure rounded corner utilities with minimum 16px radius. Add smooth animation utilities for card-flip and swipe effects."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a layout component that wraps all pages with consistent navigation and branding. Include app logo (frontend/public/assets/generated/connecto-logo.dim_256x256.png) in header. Apply consistent padding, spacing, and background colors. Include navigation links to Discovery, Matches, Activity, and Settings pages."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with Layout component to ensure consistent theme application across all pages."
+        }
+      ]
+    }
+  ]
+}

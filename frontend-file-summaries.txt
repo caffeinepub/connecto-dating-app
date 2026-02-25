@@ -1,0 +1,19 @@
+{
+  "frontend/src/index.css": "Global styles with warm romantic OKLCH color palette (deep rose and coral), Playfair Display + Inter fonts, custom animation keyframes for swipe/card interactions, and utility classes for gradients and shadows.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with custom rose/coral/offwhite color tokens, Playfair Display display font, larger border-radius utilities (3xl/4xl), card shadow variants, and heart-beat animation.",
+  "frontend/src/App.tsx": "Main app with TanStack Router setup, AuthGuard component for authentication flow, ProfileSetupModal integration, and all page routes (discovery, matches, messages, activity, settings).",
+  "frontend/src/hooks/useGetCallerUserProfile.ts": "React Query hook that fetches the current authenticated user's profile, with proper actor loading state handling to prevent profile setup modal flash on initial load.",
+  "frontend/src/hooks/useQueries.ts": "Centralized React Query hooks for all backend operations: profile CRUD, discovery feed, likes, matches, messages, notifications, and block user.",
+  "frontend/src/components/Layout.tsx": "App shell with sticky header (logo + auth button), bottom navigation bar for authenticated users, and footer with caffeine.ai attribution.",
+  "frontend/src/components/ProfileSetupModal.tsx": "Multi-step profile creation wizard (4 steps: basic info, about you, preferences, photos) with form validation, interest tags, gender selection, age range slider, and photo uploads.",
+  "frontend/src/components/ProfileCard.tsx": "Swipeable profile card with photo display, gradient overlay, name/age/location info, interests badges, and Like/Pass action buttons with swipe animations.",
+  "frontend/src/components/MatchCelebrationModal.tsx": "Match celebration dialog showing matched user's photo, celebration image, and navigation to messaging.",
+  "frontend/src/components/ChatBubble.tsx": "Individual chat message bubble with sender/receiver styling, timestamp formatting, and rounded corners.",
+  "frontend/src/components/MatchCard.tsx": "Match list item showing matched user's avatar, name, match time, and message button with profile data fetched from backend.",
+  "frontend/src/pages/LandingPage.tsx": "Unauthenticated landing page with hero image, feature highlights, and Internet Identity sign-in button.",
+  "frontend/src/pages/DiscoveryPage.tsx": "Discovery feed page showing profile cards one at a time with like/pass interactions, empty state, and refresh functionality.",
+  "frontend/src/pages/MatchesPage.tsx": "Matches list page showing all mutual matches sorted by recency with navigation to conversations.",
+  "frontend/src/pages/MessagingPage.tsx": "Chat screen for a matched user with message history, real-time polling, send functionality, and auto-scroll to latest message.",
+  "frontend/src/pages/ActivityPage.tsx": "Activity/notifications feed showing recent events (matches, messages) in reverse-chronological order with icons.",
+  "frontend/src/pages/SettingsPage.tsx": "Settings page with profile editing (bio, interests, photos), discovery preferences (gender, age range), visibility toggle, save/logout actions."
+}
